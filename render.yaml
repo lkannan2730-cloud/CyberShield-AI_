@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: cybershield-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cybershield-db
+          property: connectionString
+databases:
+  - name: cybershield-db
+    plan: basic-256mb
